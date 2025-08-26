@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JRM Roll Up Doors</title>
+  
+  <link rel="icon" type="image/png" href="assets/icon/icon.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo-16.png">
+
+  <style rel="stylesheet" href="mobile.css"></style>
+</head>
+<body>
+
+  <div id="header"></div>
+  <main id="content"></main>
+  <div id="footer"></div>
+
+  <script>
+    // Load header
+    fetch("header.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("header").innerHTML = data);
+
+    // Load content
+    fetch("content.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("content").innerHTML = data);
+
+    // Load footer
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("footer").innerHTML = data);
+  </script>
+
+</body>
+</html>

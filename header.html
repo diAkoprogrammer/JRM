@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JRM Roll Up Doors</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #3A59D1;
+      padding: 10px 20px;
+      color: white;
+      position: relative;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: white;
+    }
+
+    .nav-links {
+      text-decoration: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+      font-size: 16px;
+      transition: 0.4ms ease;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+      color: rgb(255, 255, 255);
+      transform: scale(1.1);
+      
+    }
+
+
+/*  dislplay for laptops  */
+    @media (max-width: 1200px) {
+    .header {
+        display: block;
+        justify-content: space-between;
+        text-align: center;
+        align-items: center;
+        padding: 10px 20px;
+        color: white;
+        position: relative;
+      }
+    .nav-links{
+      font-size: 30px;
+      display: block  ;
+      text-align: center;
+      gap: 30px;
+    }
+    .nav-links a{
+      display: inline-block;
+      font-size: 30px;
+      transition: 0.4ms ease;
+    }
+
+    .nav-links a:hover{
+      transform: scale(1.1);
+      color: rgb(255, 255, 255) ;
+    }
+
+    }
+
+
+
+
+    /* Hamburger button */
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .menu-btn span {
+      width: 25px;
+      height: 3px;
+      background: white;
+    }
+
+
+    /* Mobiles */
+    @media (max-width: 768px) {
+      .header {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .header h1 {
+        flex: unset;
+        text-align: left;
+      }
+
+      .menu-btn {
+        display: flex;
+        position: relative;
+        right: 0;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #333;
+         text-decoration: none;
+        flex-direction: column;
+        width: 200px;
+        padding: 10px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="index.html" class="headerLink"><img src="assets/icon/logobanner.png" alt="banner" height="100px" width="auto"></a>
+
+    <!-- Hamburger menu button (visible on laptop + mobile) -->
+    <div class="menu-btn" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="headerLink">Home</a>
+      <a href="about.html" class="headerLink">About Us</a>
+      <a href="services.html" class="headerLink">Services</a>
+      <a href="contact.html" class="headerLink">Contact</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
